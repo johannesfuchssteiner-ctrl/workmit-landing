@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkMit – Jobs, Lehrstellen & Fachkräfte in deiner Nähe</title>
+<meta name="description" content="WorkMit – die kostenlose Job-App aus dem Mostviertel: Jobs, Lehrstellen, Praktika und Saisonarbeit auf der Karte. Betriebe finden Fachkräfte im Umkreis – ohne Vermittler, ohne Provision.">
+<meta name="keywords" content="Jobs Mostviertel, Lehrstelle, Lehrling, Handwerker finden, Fachkräfte, Saisonarbeit, Praktikum, Job App Österreich, Niederösterreich">
+<meta property="og:title" content="WorkMit – Jobs & Fachkräfte in deiner Nähe">
+<meta property="og:description" content="Jobs, Lehrstellen, Praktika und Saisonarbeit auf der Karte. Kostenlos für iPhone und Android.">
+<meta property="og:image" content="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root{--blau:#2d6a9f;--blau-d:#1f4f78;--hell:#eef4fa;--text:#1f2a33;--grau:#5b6670;--lila:#7b3fa0;--tuerkis:#0f8a7e;--gold:#b07800}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);line-height:1.55;background:#fff}
+  a{color:var(--blau)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid #e6edf3;z-index:5}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--blau);text-decoration:none}
+  .logo img{width:34px;height:34px;border-radius:9px}
+  .lang button{border:1px solid #cfdbe6;background:#fff;border-radius:16px;padding:5px 11px;font-weight:600;cursor:pointer;color:var(--grau)}
+  .lang button.on{background:var(--blau);border-color:var(--blau);color:#fff}
+  .hero{background:linear-gradient(160deg,var(--hell) 0%,#fff 70%);padding:64px 0 56px}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.12;letter-spacing:-.5px;margin-bottom:16px}
+  h1 span{color:var(--blau)}
+  .lead{font-size:18px;color:var(--grau);margin-bottom:26px;max-width:560px}
+  .stores{display:flex;gap:12px;flex-wrap:wrap}
+  .store{display:inline-flex;align-items:center;gap:10px;background:#111;color:#fff;text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:600}
+  .store small{display:block;font-size:11px;font-weight:400;opacity:.8}
+  .note{font-size:13px;color:var(--grau);margin-top:12px}
+  .badge{display:inline-block;background:#fff4dc;color:#8a5a00;font-weight:700;font-size:13px;padding:6px 12px;border-radius:20px;margin-bottom:18px}
+  .heroicon{justify-self:center;width:min(280px,70vw);aspect-ratio:1;border-radius:56px;box-shadow:0 24px 60px rgba(45,106,159,.25)}
+  section{padding:60px 0}
+  h2{font-size:30px;margin-bottom:8px;letter-spacing:-.3px}
+  .sub{color:var(--grau);margin-bottom:30px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .card{border:1px solid #e3eaf1;border-radius:18px;padding:26px;background:#fff}
+  .card h3{font-size:20px;margin-bottom:14px}
+  .card ul{list-style:none;display:grid;gap:10px}
+  .card li{display:flex;gap:10px}
+  .types{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .type{padding:7px 14px;border-radius:20px;font-weight:700;font-size:14px;color:#fff}
+  .alle{background:var(--hell)}
+  .alle .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .mini{background:#fff;border-radius:16px;padding:20px}
+  .mini b{display:block;margin-bottom:6px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .step{padding:22px;border-radius:16px;border:1px solid #e3eaf1}
+  .step:before{counter-increment:s;content:counter(s);display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--blau);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+  .cta{background:var(--blau);color:#fff;text-align:center;border-radius:24px;padding:44px 24px;margin:20px 0 60px}
+  .cta h2{color:#fff}
+  .cta p{opacity:.9;margin-bottom:22px}
+  .cta .stores{justify-content:center}
+  .cta .store{background:#fff;color:var(--text)}
+  footer{border-top:1px solid #e6edf3;padding:26px 0;color:var(--grau);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  footer nav{display:flex;gap:16px;flex-wrap:wrap}
+  body:not(.en) [data-en]{display:none!important}
+  body.en [data-de]{display:none!important}
+  .step b{display:block;margin-bottom:4px}
+  @media(max-width:760px){
+    .hero .wrap,.cols,.alle .grid,.steps{grid-template-columns:1fr}
+    .heroicon{width:180px;border-radius:40px;order:-1}
+    section{padding:44px 0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#"><img src="icon.png" alt="">WorkMit</a>
+    <div class="lang"><button id="b-de" class="on" onclick="sprache('de')">DE</button> <button id="b-en" onclick="sprache('en')">EN</button></div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="badge"><span data-de>🎁 Startangebot: alle Funktionen gratis</span><span data-en>🎁 Launch offer: all features free</span></div>
+      <h1 data-de>Jobs, Lehrstellen & Fachkräfte – <span>gleich ums Eck.</span></h1>
+      <h1 data-en>Jobs, apprenticeships & skilled workers – <span>right around the corner.</span></h1>
+      <p class="lead" data-de>WorkMit bringt Fachkräfte, Lehrlinge und Betriebe aus deiner Region direkt zusammen – auf einer Karte, ohne Vermittler, ohne Provision. Entwickelt im Mostviertel, für ganz Österreich.</p>
+      <p class="lead" data-en>WorkMit connects skilled workers, apprentices and companies in your region directly – on a map, no agency, no commission. Developed in the Mostviertel region, for all of Austria.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/at/app/id6833658103">🍎 <span><small data-de>Laden im</small><small data-en>Download on the</small>App Store</span></a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.johannesfuchssteiner.flexwork">▶ <span><small data-de>Jetzt bei</small><small data-en>Get it on</small>Google Play</span></a>
+      </div>
+      <p class="note" data-de>Kostenlos · Deutsch, Englisch, Türkisch, Bosnisch/Kroatisch/Serbisch</p>
+      <p class="note" data-en>Free · German, English, Turkish, Bosnian/Croatian/Serbian</p>
+    </div>
+    <img class="heroicon" src="icon.png" alt="WorkMit App-Icon">
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 data-de>Für wen ist WorkMit?</h2><h2 data-en>Who is WorkMit for?</h2>
+    <p class="sub" data-de>Zwei Seiten, eine App – du wählst bei der Anmeldung deine Rolle.</p>
+    <p class="sub" data-en>Two sides, one app – you choose your role when you sign up.</p>
+    <div class="cols">
+      <div class="card">
+        <h3 data-de>👷 Für Fachkräfte, Lehrlinge & Aushilfen</h3><h3 data-en>👷 For skilled workers, apprentices & temps</h3>
+        <ul data-de>
+          <li>📍 Jobs, Lehrstellen, Praktika & Saisonarbeit in deiner Nähe auf der Karte</li>
+          <li>🎯 Stellen zu deinem Beruf stehen ganz oben</li>
+          <li>🔔 Job-Alarm, sobald etwas Passendes auftaucht</li>
+          <li>📅 Verfügbarkeit im Kalender eintragen – Betriebe sehen, wann du Zeit hast</li>
+          <li>💬 Direkt-Chat mit dem Betrieb</li>
+          <li>⏱️ Arbeitszeiten in der App erfassen</li>
+          <li>🎓 Lehrstellen und Praktika ab 16</li>
+        </ul>
+        <ul data-en>
+          <li>📍 Jobs, apprenticeships, internships & seasonal work nearby on the map</li>
+          <li>🎯 Openings matching your trade come first</li>
+          <li>🔔 Job alert as soon as something suitable appears</li>
+          <li>📅 Mark your availability – companies see when you're free</li>
+          <li>💬 Direct chat with the company</li>
+          <li>⏱️ Track your working hours in the app</li>
+          <li>🎓 Apprenticeships and internships from age 16</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 data-de>🏢 Für Betriebe</h3><h3 data-en>🏢 For companies</h3>
+        <ul data-de>
+          <li>📝 Job, Lehrstelle, Praktikum oder Saisonstelle in 2 Minuten veröffentlichen</li>
+          <li>🗺️ Verfügbare Fachkräfte im Umkreis auf der Karte sehen und direkt anfragen</li>
+          <li>📨 Bewerbungen und Anfragen übersichtlich verwalten</li>
+          <li>🎥 Video-Call direkt aus dem Chat – ohne Teams oder Zoom</li>
+          <li>✅ Stundenzettel bestätigen und abrechnen</li>
+          <li>🖼️ Firmenprofil mit Logo und Titelbild</li>
+        </ul>
+        <ul data-en>
+          <li>📝 Post a job, apprenticeship, internship or seasonal opening in 2 minutes</li>
+          <li>🗺️ See available workers nearby on the map and contact them directly</li>
+          <li>📨 Manage applications and requests in one place</li>
+          <li>🎥 Video call straight from the chat – no Teams or Zoom needed</li>
+          <li>✅ Approve and settle timesheets</li>
+          <li>🖼️ Company profile with logo and cover image</li>
+        </ul>
+      </div>
+    </div>
+    <div class="types">
+      <span class="type" style="background:var(--blau)">🏢 Jobs</span>
+      <span class="type" style="background:var(--lila)">🎓 <span data-de>Lehrstellen</span><span data-en>Apprenticeships</span></span>
+      <span class="type" style="background:var(--tuerkis)">📘 <span data-de>Praktika</span><span data-en>Internships</span></span>
+      <span class="type" style="background:var(--gold)">☀️ <span data-de>Saisonarbeit</span><span data-en>Seasonal work</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="alle">
+  <div class="wrap">
+    <h2 data-de>Für alle</h2><h2 data-en>For everyone</h2>
+    <p class="sub" data-de>Einfach, sicher und ohne Werbung.</p><p class="sub" data-en>Simple, safe and ad-free.</p>
+    <div class="grid">
+      <div class="mini"><b data-de>🔐 Schnell anmelden</b><b data-en>🔐 Quick sign-in</b><span data-de>Mit Google oder Apple – in Sekunden, ohne Passwort.</span><span data-en>With Google or Apple – in seconds, no password.</span></div>
+      <div class="mini"><b data-de>🛡️ Privatsphäre</b><b data-en>🛡️ Privacy</b><span data-de>Standort von Fachkräften nur ungefähr sichtbar, Melden & Blockieren.</span><span data-en>Workers' location shown only approximately, report & block.</span></div>
+      <div class="mini"><b data-de>🌍 4 Sprachen</b><b data-en>🌍 4 languages</b><span data-de>Deutsch, Englisch, Türkisch und Bosnisch/Kroatisch/Serbisch.</span><span data-en>German, English, Turkish and Bosnian/Croatian/Serbian.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-de>So funktioniert's</h2><h2 data-en>How it works</h2>
+    <p class="sub" data-de>In drei Schritten zum Job – oder zur passenden Fachkraft.</p><p class="sub" data-en>Three steps to a job – or the right worker.</p>
+    <div class="steps">
+      <div class="step"><b data-de>App laden & Rolle wählen</b><b data-en>Get the app & choose your role</b><p data-de>Fachkraft oder Betrieb – kostenlos registrieren.</p><p data-en>Worker or company – sign up for free.</p></div>
+      <div class="step"><b data-de>Auf der Karte finden</b><b data-en>Find on the map</b><p data-de>Stellen oder Fachkräfte im gewünschten Umkreis entdecken.</p><p data-en>Discover openings or workers within your radius.</p></div>
+      <div class="step"><b data-de>Direkt in Kontakt</b><b data-en>Get in touch directly</b><p data-de>Bewerben oder anfragen, chatten, per Video kennenlernen – los geht's.</p><p data-en>Apply or request, chat, meet via video – and get started.</p></div>
+    </div>
+
+    <div class="cta">
+      <h2 data-de>Mach mit – WorkMit lebt von dir!</h2><h2 data-en>Join in – WorkMit lives from you!</h2>
+      <p data-de>Je mehr Betriebe und Fachkräfte mitmachen, desto mehr Stellen gibt es in deiner Region.</p>
+      <p data-en>The more companies and workers join, the more openings there are in your region.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/at/app/id6833658103">🍎 App Store</a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.johannesfuchssteiner.flexwork">▶ Google Play</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 WorkMit · <span data-de>Entwickelt in Österreich</span><span data-en>Developed in Austria</span></span>
+    <nav>
+      <a href="https://sites.google.com/view/flexwork-datenschutz/datenschutz" data-de>Datenschutz</a>
+      <a href="https://sites.google.com/view/flexwork-datenschutz/privacy-policy" data-en>Privacy</a>
+      <a href="https://sites.google.com/view/flexwork-datenschutz/agb" data-de>AGB</a>
+      <a href="https://sites.google.com/view/flexwork-datenschutz/terms-conditions" data-en>Terms</a>
+      <a href="https://sites.google.com/view/flexwork-datenschutz/impressum">Impressum</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  function sprache(l){
+    document.body.classList.toggle('en', l==='en');
+    document.documentElement.lang = l;
+    document.getElementById('b-de').classList.toggle('on', l==='de');
+    document.getElementById('b-en').classList.toggle('on', l==='en');
+  }
+  if ((navigator.language||'de').slice(0,2) !== 'de') sprache('en');
+</script>
+</body>
+</html>
